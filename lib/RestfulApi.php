@@ -119,7 +119,7 @@ class RestfulApi
             'body' => $requestBody
         );
 
-        logModuleCall('dynadot', $endpoint, $requestDetails, $processedData, '', '');
+        logModuleCall('dynadot', $endpoint, $requestDetails, $processedData, [], []);
 
         if ($processedData === null && json_last_error() !== JSON_ERROR_NONE) {
             throw new RuntimeException('Bad response received from API');

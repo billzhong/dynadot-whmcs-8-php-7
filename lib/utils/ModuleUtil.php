@@ -11,7 +11,7 @@ class ModuleUtil
 {
     public static function dynadotModuleLog(string $action, string $request, string $response): void
     {
-        logModuleCall("dynadot", $action, $request, $response, '');
+        logModuleCall("dynadot", $action, $request, $response, []);
     }
 
     public static function isDynadotActivated(): bool

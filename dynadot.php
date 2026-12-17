@@ -170,8 +170,8 @@ function dynadot_RegisterDomain(array $params): array
         -1,
         $registrantContact,
         $adminContact,
-        $registrantContact,
-        $registrantContact,
+        $adminContact,
+        $adminContact,
         $userid,
         $nameservers,
         $enableIdProtection
@@ -265,8 +265,8 @@ function dynadot_TransferDomain(array $params): array
         -1,
         $registrantContact,
         $adminContact,
-        $registrantContact,
-        $registrantContact,
+        $adminContact,
+        $adminContact,
         $userid,
         $nameservers,
         $enableIdProtection

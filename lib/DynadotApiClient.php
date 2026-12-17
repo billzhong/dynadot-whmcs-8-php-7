@@ -61,7 +61,10 @@ class DynadotApiClient
     public function domainGetTldPrices()
     {
         $endpoint = '/tld/prices';
-        return $this->request('GET', $endpoint, ['currency' => 'USD']);
+        return $this->request('GET', $endpoint, [
+            'currency'        => 'USD',
+            'show_multi_year' => 'true',
+        ]);
     }
 
     /** @return array|object */

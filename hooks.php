@@ -37,7 +37,13 @@ add_hook('AdminClientDomainsTabFieldsSave', 1, function ($vars) {
     $params['ApiKey'] = ModuleUtil::fetchApiKey();
     $params['ApiSecretKey'] = ModuleUtil::fetchApiSecretKey();
     $params['domain'] = $vars['domain'];
-    $params['contact_extension'] = ModuleUtil::generateContactExtensionFromHookVars($vars['domain'], $vars);
+
+    $contactExtension = ModuleUtil::generateContactExtensionFromHookVars($vars['domain'], $vars);
+    if (empty($contactExtension)){
+        return '';
+    }
+    $params['contact_extension'] = $contactExtension;
+
     $controller = new DomainController($params, $_GET, $_POST);
     $result = $controller->handleRequestFromAdminClientDomainsTabFieldsSave();
     if (isset($result['response']->error)) {
